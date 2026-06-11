@@ -1,0 +1,13 @@
+# API -> Netlify Functions (PayU, contact, etc.)
+/api/*                 /.netlify/functions/:splat     200
+
+# New static Courses pages — served before the SPA fallback below.
+# (Real files already take precedence on Netlify; these rules make it explicit
+#  and handle trailing-slash variants for the 10 course sales pages.)
+/courses               /courses/index.html            200
+/courses/              /courses/index.html            200
+/courses/:slug         /courses/:slug/index.html      200
+/courses/:slug/        /courses/:slug/index.html      200
+
+# SPA fallback — every other route serves the React app.
+/*                     /index.html                    200
